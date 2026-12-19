@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LegalDeck - Online Legal Consultation</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+    header, footer {
+      background-color: #1e3d59;
+      color: white;
+      padding: 1em;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 15px;
+      color: white;
+      text-decoration: none;
+    }
+    .container {
+      padding: 2em;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .section {
+      background: white;
+      margin-bottom: 2em;
+      padding: 1.5em;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .section h2 {
+      color: #1e3d59;
+    }
+    .lawyer-card {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 1em;
+      margin: 1em 0;
+    }
+    .btn {
+      background: #1e3d59;
+      color: white;
+      padding: 0.6em 1.2em;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #163044;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.7em;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+  </style>
+  <link rel="stylesheet" href="sty.css" />
+</head>
+<body>
+
+<header>
+  <h1>LegalDeck</h1>
+  <p>Your Online Legal Consultation Platform</p>
+  <nav>
+    <a href="#account" id="nav-account">Account</a>
+    <a href="#find-lawyer">Find a Lawyer</a>
+    <a href="#upload-docs">Upload Documents</a>
+    <a href="#book">Book Consultation</a>
+    <a href="#payments">Payments</a>
+    <a href="#track-case">Track Case</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- Account -->
+  <section id="account" class="section">
+    <h2>Account</h2>
+    <div id="auth-out">
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="login">Log in</button>
+        <button type="button" class="tab" data-tab="register">Create account</button>
+      </div>
+      <form id="login-form">
+        <label for="login-user">Username</label>
+        <input type="text" id="login-user" autocomplete="username" required/>
+        <label for="login-pass">Password</label>
+        <input type="password" id="login-pass" autocomplete="current-password" required/>
+        <button class="btn">Log in</button>
+      </form>
+      <form id="register-form" class="hidden">
+        <label for="reg-user">Username</label>
+        <input type="text" id="reg-user" autocomplete="username" placeholder="3-30 letters, numbers, . _ -" required/>
+        <label for="reg-pass">Password</label>
+        <input type="password" id="reg-pass" autocomplete="new-password" placeholder="At least 6 characters" required/>
+        <button class="btn">Create account</button>
+      </form>
+    </div>
+    <div id="auth-in" class="hidden">
+      <p>Logged in as <strong id="whoami"></strong></p>
+      <button type="button" class="btn" id="logout-btn">Log out</button>
+    </div>
+  </section>
+
+  <!-- Find a Lawyer Section -->
+  <section id="find-lawyer" class="section">
+    <h2>Find a Lawyer</h2>
+    <form id="find-form">
+      <label for="expertise">Expertise</label>
+      <select id="expertise">
+        <option value="">Any expertise</option>
+        <option>Criminal Law</option>
+        <option>Corporate Law</option>
+        <option>Family Law</option>
+        <option>Civil Litigation</option>
+      </select>
+
+      <label for="location">Location</label>
+      <input type="text" id="location" placeholder="Enter city or zip code"/>
+
+      <label for="fee">Max Fee (₹)</label>
+      <input type="number" id="fee" placeholder="e.g. 1000"/>
+
+      <button class="btn">Search Lawyers</button>
+    </form>
+    <ul id="lawyer-results" class="list"></ul>
+  </section>
+
+  <!-- Upload Documents -->
+  <section id="upload-docs" class="section">
+    <h2>Upload Case Documents</h2>
+    <form id="upload-form">
+      <label for="case-file">Choose File</label>
+      <input type="file" id="case-file"/>
+
+      <label for="description">Description</label>
+      <textarea id="description" rows="4" placeholder="Describe the document..."></textarea>
+
+      <button class="btn">Upload</button>
+    </form>
+    <h3 class="list-title">My documents</h3>
+    <ul id="upload-list" class="list"></ul>
+  </section>
+
+  <!-- Book Consultation -->
+  <section id="book" class="section">
+    <h2>Book a Consultation</h2>
+    <form id="book-form">
+      <label for="lawyer-name">Lawyer Name</label>
+      <input type="text" id="lawyer-name" placeholder="Enter lawyer's name"/>
+
+      <label for="date">Select Date</label>
+      <input type="date" id="date"/>
+
+      <label for="time">Select Time</label>
+      <input type="time" id="time"/>
+
+      <button class="btn">Book Appointment</button>
+    </form>
+    <h3 class="list-title">My bookings</h3>
+    <ul id="booking-list" class="list"></ul>
+  </section>
+
+  <!-- Payments -->
+  <section id="payments" class="section">
+    <h2>Make a Payment</h2>
+    <form data-soon="Payments">
+      <label for="amount">Amount (₹)</label>
+      <input type="number" id="amount" placeholder="Enter amount"/>
+
+      <label for="method">Payment Method</label>
+      <select id="method">
+        <option>UPI</option>
+        <option>Credit/Debit Card</option>
+        <option>Net Banking</option>
+      </select>
+
+      <button class="btn">Pay Now</button>
+    </form>
+  </section>
+
+  <!-- Track Case -->
+  <section id="track-case" class="section">
+    <h2>Track Your Case</h2>
+    <form data-soon="Case tracking">
+      <label for="case-id">Enter Case ID</label>
+      <input type="text" id="case-id" placeholder="e.g. LEG12345"/>
+
+      <button class="btn">Track Case</button>
+    </form>
+  </section>
+
+</div>
+
+<footer>
+  <p>&copy; 2025 LegalDeck. All Rights Reserved.</p>
+</footer>
+<script src="scr.js"></script>
+
+</body>
+</html>
