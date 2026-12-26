@@ -2,6 +2,16 @@
 
 An online legal consultation app: find a lawyer, book a consultation and keep case documents in one place.
 
+## Screenshots
+
+*Sample data only.*
+
+![Find a lawyer](screenshots/search.png)
+
+![Book a consultation](screenshots/booking.png)
+
+![Case documents](screenshots/documents.png)
+
 ## Features
 - Register and log in
 - Search lawyers by expertise, city and maximum fee
