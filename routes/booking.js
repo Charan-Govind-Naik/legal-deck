@@ -1,5 +1,6 @@
 const express = require('express');
 const Booking = require('../models/bookingModel');
+const Lawyer = require('../models/lawyerModel');
 const auth = require('../middleware/auth');
 
 const router = express.Router();
@@ -15,17 +16,27 @@ router.get('/', async (req, res) => {
 router.post('/', async (req, res) => {
   const lawyer = String(req.body.lawyer || '').trim();
   const time = String(req.body.time || '');
-  const date = new Date(req.body.date);
+  const day = String(req.body.date || '');
+  const date = new Date(day);
 
-  if (!lawyer || Number.isNaN(date.getTime()) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+  if (!lawyer || !/^\d{4}-\d{2}-\d{2}$/.test(day) || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== day || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) {
     return res.status(400).json({ message: 'Enter a lawyer name, a valid date and a valid time' });
   }
 
+  // Consultation times are in Indian Standard Time
+  if (new Date(`${day}T${time}:00+05:30`) <= new Date()) {
+    return res.status(400).json({ message: 'Choose a date and time in the future' });
+  }
+
   try {
+    const escaped = lawyer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const found = await Lawyer.findOne({ name: new RegExp(`^${escaped}$`, 'i') });
+    if (!found) return res.status(404).json({ message: 'No lawyer with that name. Use Find a Lawyer to pick one' });
+
     const booking = await Booking.create({
       user: req.user.id,
       client: req.user.username,
-      lawyer,
+      lawyer: found.name, // stored spelling, so the unique slot check works
       date,
       time,
     });

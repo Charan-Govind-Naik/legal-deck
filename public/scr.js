@@ -14,7 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSearch();
   initBooking();
   initUpload();
-  initComingSoon();
   renderAuth();
   if (store.get(TOKEN_KEY)) refreshLists();
 });
@@ -238,6 +237,7 @@ function initSearch() {
 
 /* ---------- Booking ---------- */
 function initBooking() {
+  document.getElementById('date').min = new Date().toLocaleDateString('en-CA');
   document.getElementById('book-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!requireLogin()) return;
@@ -284,16 +284,6 @@ function initUpload() {
       e.target.reset();
       loadUploads();
     } catch (err) { showMessage(err.message, 'error'); }
-  });
-}
-
-/* ---------- Not built yet ---------- */
-function initComingSoon() {
-  document.querySelectorAll('form[data-soon]').forEach((form) => {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      showMessage(`${form.dataset.soon} isn't available yet.`, 'info');
-    });
   });
 }
 
